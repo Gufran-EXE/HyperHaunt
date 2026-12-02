@@ -1,0 +1,8 @@
+{
+  "enabled": true,
+  "name": "Demo stack must still play",
+  "description": "After editing the demo stack, make sure every script parses and the whole story plays without errors.",
+  "version": "1",
+  "when": { "type": "fileEdited", "patterns": ["src/stacks/**/*.ts"] },
+  "then": { "type": "runCommand", "command": "npx vitest run tests/demo-stack.test.ts" }
+}

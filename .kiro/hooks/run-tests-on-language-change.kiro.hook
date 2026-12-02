@@ -1,0 +1,8 @@
+{
+  "enabled": true,
+  "name": "Run tests when the language changes",
+  "description": "The parser, printer and interpreter are tied together by round-trip properties. Re-run the suite whenever they change.",
+  "version": "1",
+  "when": { "type": "fileEdited", "patterns": ["src/lang/**/*.ts", "src/runtime/**/*.ts"] },
+  "then": { "type": "askAgent", "prompt": "A language or runtime file changed. Run `npm test`. If a property-based test fails, treat the counterexample as a real bug: add a unit test that reproduces it, then fix the code rather than weakening the property." }
+}

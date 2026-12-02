@@ -1,0 +1,8 @@
+{
+  "enabled": true,
+  "name": "Keep the language reference in sync",
+  "description": "The LLM system prompt and the plain-English explainer must know every command the parser accepts.",
+  "version": "1",
+  "when": { "type": "fileEdited", "patterns": ["src/lang/parser.ts", "src/lang/ast.ts"] },
+  "then": { "type": "askAgent", "prompt": "The parser or AST changed. Check that src/ai/llm.ts SYSTEM_PROMPT, src/ai/explain.ts, src/lang/printer.ts and the generators in tests/language.test.ts cover every command and expression form. List anything missing and fix it." }
+}
