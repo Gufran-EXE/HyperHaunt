@@ -1,21 +1,22 @@
 # How Kiro was used
 
-This file maps the `.kiro/` directory to the build. Edit it with your own experience before submitting: the judges grade what you actually did.
+An accurate account of what was done with Kiro on this project. Edit it if your own experience differs.
 
-## Specs
-`.kiro/specs/` holds three specs (language, authoring UI, AI assist), each with requirements ("WHEN … THE SYSTEM SHALL …"), a design and a task list. The language spec's requirement R5 (round-tripping) became the property tests. Writing the requirements first made the precedence table and the `Host` interface explicit before the code existed.
+## Kiro IDE agent (autopilot, vibe session)
+The whole project was built in one Kiro IDE session: the agent scaffolded the Vite + TypeScript project, wrote the lexer, parser, printer, interpreter, runtime, UI, AI layer and demo stack, ran `vitest` and `vite build` through the terminal tool, and drove the running app in headless Chrome to check it. Fixes were made from test output (for example the string-literal bug below).
 
 ## Property-based testing
-Requirement R5 and the model/AI requirements are enforced with fast-check. Example of a bug it found on its first run: a string literal containing a newline was printed to source that the lexer refused to read. The fix (multi-line string literals) is recorded in the language design doc.
+Property-based tests use **fast-check** with Vitest (a library choice, not a Kiro feature). They check that `parse(print(ast)) == ast` for random scripts, that formatting is idempotent, that the parser throws only `HyperTalkError` on any text, that arithmetic matches JavaScript, and that stack JSON round-trips. On the first run they found a real bug: a string containing a newline was printed to source the lexer rejected. The fix (multi-line string literals) is noted in the language design doc.
+
+## Specs
+`.kiro/specs/` has three specs (language, authoring UI, AI assist), each with requirements, design and tasks. **They were written after the implementation to document it**, not before. The requirement R5 (round-tripping) is the one that is enforced by the property tests.
 
 ## Steering
-- `product.md` and `tech.md` (always included): the "works offline", "untrusted input is validated", "no innerHTML" rules.
-- `hypertalk-style.md` (included only when files in `src/lang`, `src/ai` or `src/stacks` are open): the checklist for adding a command, so the parser, printer, explainer and LLM prompt stay in sync.
+- `product.md` and `tech.md` (always included): offline-first, untrusted input is validated, no `innerHTML`, colors must be `#hex`.
+- `hypertalk-style.md` (included when files in `src/lang`, `src/ai` or `src/stacks` are open): the checklist for adding a command so the parser, printer, explainer and LLM prompt stay in sync.
 
 ## Hooks
-- Run tests when `src/lang` or `src/runtime` changes (treat property counterexamples as real bugs).
-- Re-check that the LLM prompt and explainer cover every parser command.
-- Run the demo-stack play-through when the demo stack changes.
+Three hooks are defined in `.kiro/hooks/`: run the tests when `src/lang` or `src/runtime` changes, check that the LLM prompt and explainer cover every parser command, and run the demo-stack play-through when the demo stack changes.
 
 ## Not used
-No MCP servers, powers, custom agents or Kiro Crew in this build. If you used any of them, add a section here.
+MCP servers, Kiro powers, custom agents, sub-agents, Kiro CLI and Kiro Crew were not used.
